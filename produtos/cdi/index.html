@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciências do Investimento: sua conta pronta para operar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --laranja:#e5c100; --laranja-suave:rgba(229,193,0,.12); --fundo:#041f38; --card:rgba(255,255,255,.05);
+    --card-2:#26282e; --linha:rgba(255,255,255,.10); --texto:#e6e6e6; --branco:#fff; --cinza:#9a9aa3; --verde:#2fd27a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Red Hat Text",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55;
+    background-image:radial-gradient(70% 40% at 50% 0%,rgba(229,193,0,.16) 0%,rgba(0,0,0,0) 100%);background-repeat:no-repeat;min-height:100vh}
+  .topo{max-width:560px;margin:0 auto;padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.04em;color:var(--branco);font-size:14px}
+  .logo i{width:18px;height:18px;background:var(--laranja);border-radius:4px;display:inline-block}
+  .logo span{color:var(--cinza);font-weight:400}
+  .ajuda{color:var(--cinza);text-decoration:none;white-space:nowrap;margin-left:12px}
+  .logo{line-height:1.1}
+  .ajuda b{color:var(--laranja);font-weight:500}
+  .trilho{max-width:520px;height:4px;background:var(--card-2);border-radius:2px;margin:14px auto 0;overflow:hidden}
+  .cheio{height:100%;background:var(--laranja);width:0;transition:width .3s;box-shadow:0 0 10px var(--laranja)}
+  body.inicio .trilho{visibility:hidden}
+  main{max-width:560px;margin:0 auto;padding:22px 20px 60px}
+  .passo{display:none}
+  .passo.atual{display:block;animation:entra .25s ease}
+  @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1{font-family:"Bebas Neue","Red Hat Text",sans-serif;font-weight:400 !important;font-size:40px !important;letter-spacing:.01em;line-height:1.02 !important}
+  .contador{font-size:13px;color:var(--laranja);font-weight:500;margin:0 0 6px}
+  h1{font-size:30px;line-height:1.12;font-weight:700;margin:0 0 8px;color:var(--branco);letter-spacing:-.01em}
+  h1 em{font-style:normal;background:radial-gradient(71% 100% at 50% 133.9%,#e5c100 0%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--cinza);margin:0 0 18px;font-size:16px}
+  ol{padding-left:20px;margin:14px 0}
+  li{margin:8px 0}
+  a{color:var(--laranja)}
+  .tela{display:inline-block;background:var(--card-2);border:1px solid var(--linha);border-radius:6px;padding:0 6px;font-weight:500;font-size:14px;color:var(--branco)}
+  .botao{display:block;text-align:center;background:var(--laranja);color:#000 !important;text-decoration:none;font-weight:700;padding:15px;border-radius:30px;margin:14px 0;font-size:16px;box-shadow:0 0 28px rgba(229,193,0,.35)}
+  .alerta{background:var(--laranja-suave);border-left:3px solid var(--laranja);padding:10px 12px;border-radius:8px;margin:12px 0;font-size:15px}
+  .ok{background:rgba(47,210,122,.10);border-left:3px solid var(--verde);padding:10px 12px;border-radius:8px;margin:12px 0;font-size:15px}
+  .ficha{background:var(--card-2);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:15px}
+  .ficha div{display:flex;justify-content:space-between;padding:3px 0}
+  .ficha span{color:var(--cinza)}
+  .ficha b{color:var(--branco)}
+  .exemplo{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--card-2);border-radius:8px;padding:6px 10px;color:var(--branco);margin-top:6px}
+  video{width:100%;border-radius:12px;border:1px solid var(--linha);margin:4px 0 6px;background:#000}
+  details{border-top:1px solid var(--linha);padding:10px 0;font-size:14px}
+  details summary{cursor:pointer;color:var(--cinza)}
+  details p{margin:8px 0 0;color:var(--cinza)}
+  .conf{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;font-size:15px;cursor:pointer;color:var(--branco)}
+  .conf input{width:22px;height:22px;margin:0;flex:0 0 22px;accent-color:var(--laranja)}
+  .seguir{width:100%;border:0;background:var(--card-2);color:var(--branco);font-family:inherit;font-weight:700;font-size:16px;padding:15px;border-radius:30px;margin-top:14px;cursor:pointer}
+  .seguir:not(:disabled){background:var(--branco);color:#000}
+  .seguir:disabled{opacity:.4;cursor:not-allowed}
+  .voltar{all:unset;display:block;margin:16px auto 0;color:var(--cinza);font-size:14px;cursor:pointer;text-align:center}
+  .pergunta{margin:22px 0 8px;font-weight:700;color:var(--branco)}
+  .opcoes{display:flex;gap:10px}
+  .opcao{all:unset;flex:1;cursor:pointer;padding:14px;border-radius:12px;border:2px solid var(--linha);background:var(--card-2);font-size:15px;font-weight:500;color:var(--branco);text-align:center}
+  .opcao small{display:block;color:var(--cinza);font-size:12px;font-weight:400;margin-top:2px}
+  .opcao.marcada{border-color:var(--laranja);background:var(--laranja-suave)}
+  body.cel .so-pc, body:not(.cel) .so-cel{display:none}
+  body.existente .so-nova, body:not(.existente) .so-existente{display:none}
+  .copia{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:var(--card-2);border:1px solid var(--laranja);border-radius:8px;padding:1px 8px;font-weight:700;color:var(--branco);font-size:15px;white-space:nowrap}
+  .copia svg{width:15px;height:15px;fill:none;stroke:var(--laranja);stroke-width:2}
+  .copia.copiado{border-color:var(--verde)}
+  .copia.copiado::after{content:"copiado";font-size:12px;font-weight:500;color:var(--verde)}
+  .copia.copiado svg{display:none}
+  footer{max-width:560px;margin:0 auto;padding:0 20px 36px;font-size:12px;color:#5c5c64}
+</style>
+</head>
+<body class="inicio">
+
+<div class="topo">
+  <div class="logo"><i></i>CIÊNCIAS DO INVESTIMENTO <span>+ Tickmill</span></div>
+  <a class="ajuda" id="linkAjuda" href="#" target="_blank" rel="noopener">Travou? <b>Fale com a gente</b></a>
+</div>
+<div class="trilho"><div class="cheio" id="cheio"></div></div>
+
+<main>
+
+  <!-- TRIAGEM -->
+  <section class="passo" data-rota="todas" data-sem-numero>
+    <h1>Sua conta <em>pronta para operar.</em></h1>
+    <p class="sub">Duas perguntas e a gente mostra só o seu caminho, uma tela por vez.</p>
+    <p class="pergunta">Você já tem conta na Tickmill?</p>
+    <div class="opcoes">
+      <button class="opcao" data-caminho="nova">Não<small>é a primeira vez</small></button>
+      <button class="opcao" data-caminho="existente">Sim<small>já tenho conta</small></button>
+    </div>
+    <p class="pergunta">Onde você vai operar?</p>
+    <div class="opcoes">
+      <button class="opcao" data-aparelho="pc">No computador</button>
+      <button class="opcao" data-aparelho="cel">No celular</button>
+    </div>
+    <button class="seguir" disabled>Começar</button>
+  </section>
+
+  <!-- NOVA: documentos -->
+  <section data-feito="separei os documentos" class="passo" data-rota="nova">
+    <h1>Separe dois documentos</h1>
+    <p class="sub">Assim você não para no meio do cadastro.</p>
+    <ol>
+      <li><b>Documento com foto</b>: RG, CNH ou passaporte. CNH digital só em PDF.</li>
+      <li><b>Comprovante de endereço no seu nome</b>: luz, água, internet ou extrato.</li>
+    </ol>
+    <label class="conf"><input type="checkbox"> Estou com os dois aqui</label>
+    <button class="seguir" disabled>Continuar</button>
+  </section>
+
+  <!-- NOVA: cadastro -->
+  <section data-feito="criei o cadastro pelo link da Ciências do Investimento" class="passo" data-rota="nova">
+    <h1>Crie seu cadastro</h1>
+    <p class="sub">Use este botão: é ele que liga a sua conta à Ciências do Investimento.</p>
+    <a class="botao" data-link="cadastro" href="#" target="_blank" rel="noopener">Abrir meu cadastro</a>
+    <ol>
+      <li>Escolha <span class="tela">Individual</span>.</li>
+      <li>Escreva o nome <b>sem acento</b>, igual ao documento.
+        <div class="exemplo">João Gonçalves → Joao Goncalves</div></li>
+      <li>Endereço igual ao do comprovante.</li>
+    </ol>
+    <details><summary>A pergunta "Cidadão dos EUA"</summary><p>Só marque se você for cidadão americano. Se não for, deixe em branco.</p></details>
+    <label class="conf"><input type="checkbox"> Preenchi as primeiras telas</label>
+    <button class="seguir" disabled>Continuar</button>
+  </section>
+
+  <!-- NOVA: documentos e aprovação -->
+  <section data-feito="enviei os documentos e a conta foi aprovada" class="passo" data-rota="nova">
+    <h1>Envie as fotos e aguarde a aprovação</h1>
+    <p class="sub">A Tickmill confere e avisa por e-mail.</p>
+    <ol>
+      <li>Responda o questionário com a sua realidade. Não existe resposta certa.</li>
+      <li>Envie as fotos com os <b>4 cantos aparecendo</b>, sem reflexo.</li>
+      <li>Revise e envie.</li>
+    </ol>
+    <details><summary>Não aprovou</summary><p>Quase sempre é foto cortada ou comprovante em nome de outra pessoa. Entre na Área do Cliente e reenvie.</p></details>
+    <label class="conf"><input type="checkbox"> Recebi o e-mail de aprovação</label>
+    <button class="seguir" disabled>Continuar</button>
+  </section>
+
+  <!-- W-8BEN -->
+  <section data-feito="enviei o formulário W-8BEN" class="passo" data-rota="todas">
+    <h1>Libere as ações americanas</h1>
+    <p class="sub">Uma ficha de imposto dos EUA, feita uma vez só. Sem ela as ações não aparecem.</p>
+    <video src="passo4-w8ben.mp4" controls playsinline muted preload="metadata"></video>
+    <a class="botao" data-link="w8" href="#" target="_blank" rel="noopener">Abrir o formulário</a>
+    <ol>
+      <li><span class="tela">TIN</span>: deixe em branco.</li>
+      <li>No campo do <b>CPF</b>, digite o seu CPF. País: Brazil.</li>
+      <li>Marque <span class="tela">Certifico…</span>, assine com o seu nome sem acento e toque em <span class="tela">Enviar</span>.</li>
+    </ol>
+    <div class="ok so-existente">Já enviou antes? A tela mostra o formulário como enviado. É só seguir.</div>
+    <details><summary>Abriu outra tela</summary><p>Se pedir, entre com o seu e-mail e senha da Tickmill. Se abrir "Seus detalhes estão atualizados?", preencha, envie e toque no botão de novo. Ou toque no ícone de pessoa, no canto de cima, e escolha Formulário W-8BEN.</p></details>
+    <label class="conf"><input type="checkbox"> Vi a confirmação de envio</label>
+    <button class="seguir" disabled>Continuar</button>
+  </section>
+
+  <!-- CONTA MT5 -->
+  <section data-feito="abri a conta MetaTrader 5 e anotei login e servidor" class="passo" data-rota="todas">
+    <h1>Abra sua conta para operar</h1>
+    <p class="sub">É uma conta MetaTrader 5. É nela que as ações ficam.</p>
+    <video id="videoConta" controls playsinline muted preload="metadata"></video>
+    <a class="botao" data-link="contas" href="#" target="_blank" rel="noopener">Abrir minha conta</a>
+    <div class="ficha">
+      <div><span>Plataforma</span><b>MetaTrader 5</b></div>
+      <div><span>Moeda</span><b>USD</b></div>
+      <div><span>Tipo</span><b id="tipoConta">Raw</b></div>
+      <div><span>Alavancagem</span><b>a que você preferir</b></div>
+    </div>
+    <div class="alerta so-existente"><b>Importante:</b> em <span class="tela">Código de Referência</span>, marque <span class="tela">Novo Referidor (IB)</span> e cole o código <button class="copia" data-copia="IB76686854">IB76686854<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>. É isso que liga a conta à Ciências do Investimento.</div>
+    <ol>
+      <li>Crie uma senha com 12 caracteres ou mais e <b>anote</b>.</li>
+      <li>Toque em <span class="tela">Confirmar</span>.</li>
+      <li>Na tela final, <b>anote o Login e o Servidor</b>.</li>
+    </ol>
+    <details><summary>O botão Confirmar não acende</summary><p>A senha ainda não cumpre todas as regras. Cada regra embaixo do campo fica verde quando está ok.</p></details>
+    <label class="conf so-existente"><input type="checkbox"> Colei o código IB76686854</label>
+    <label class="conf"><input type="checkbox"> Anotei login, senha e servidor</label>
+    <button class="seguir" disabled>Continuar</button>
+  </section>
+
+  <!-- DEPÓSITO -->
+  <section data-feito="fiz o depósito na Carteira" class="passo" data-rota="todas">
+    <h1>Faça o seu depósito</h1>
+    <p class="sub">Escolha o jeito que for melhor para você: cripto, transferência internacional, Pix e outros.</p>
+    <a class="botao" data-link="carteiras" href="#" target="_blank" rel="noopener">Ir para o depósito</a>
+    <ol>
+      <li>Toque em <span class="tela">Depósito</span>.</li>
+      <li>Escolha o seu método e siga o passo a passo da tela até concluir.</li>
+      <li>Use sempre uma conta ou carteira no <b>seu nome</b>.</li>
+    </ol>
+    <details><summary>Ver um exemplo em vídeo</summary><video src="passo6-deposito-transferir.mp4" controls playsinline muted preload="metadata"></video></details>
+    <label class="conf"><input type="checkbox"> O valor apareceu na minha Carteira</label>
+    <button class="seguir" disabled>Continuar</button>
+  </section>
+
+  <!-- TRANSFERÊNCIA -->
+  <section data-feito="transferi o saldo para a conta MetaTrader 5" class="passo" data-rota="todas">
+    <h1>Mande o dinheiro para a conta MetaTrader 5</h1>
+    <p class="sub">O depósito cai na Carteira. Para comprar ações, ele precisa ir para a conta MetaTrader 5.</p>
+    <a class="botao" data-link="carteiras" href="#" target="_blank" rel="noopener">Ir para a Carteira</a>
+    <ol>
+      <li>Toque na <b>seta</b> ao lado de <span class="tela">Depósito</span> e em <span class="tela">Transferir</span>.</li>
+      <li>Destino: a sua conta MetaTrader 5. Valor: tudo.</li>
+      <li>Confirme.</li>
+    </ol>
+    <label class="conf"><input type="checkbox"> Transferi para a conta MetaTrader 5</label>
+    <button class="seguir" disabled>Continuar</button>
+  </section>
+
+  <!-- INSTALAR -->
+  <section data-feito="instalei o MetaTrader 5 e entrei na conta" class="passo" data-rota="todas">
+    <h1 class="so-pc">Instale o MetaTrader 5 no computador</h1>
+    <h1 class="so-cel">Instale o app MetaTrader 5</h1>
+    <p class="sub">E entre com o login, a senha e o servidor que você anotou.</p>
+    <div class="so-pc">
+      <video src="passo7-mt5-computador.mp4" controls playsinline muted preload="metadata"></video>
+      <a class="botao" data-link="win" href="#" target="_blank" rel="noopener">Baixar para Windows</a>
+      <a class="botao" data-link="mac" href="#" target="_blank" rel="noopener">Baixar para Mac</a>
+      <ol>
+        <li>Instale e abra o programa.</li>
+        <li>Clique em <span class="tela">Arquivo</span> → <span class="tela">Login da Conta de Negociação</span>.</li>
+        <li>Digite login, senha e servidor e clique em <span class="tela">OK</span>.</li>
+      </ol>
+    </div>
+    <div class="so-cel">
+      <a class="botao so-ios" data-link="ios" href="#" target="_blank" rel="noopener">Baixar no iPhone</a>
+      <a class="botao so-android" data-link="android" href="#" target="_blank" rel="noopener">Baixar no Android</a>
+      <ol>
+        <li>Abra o app e toque em <span class="tela">Nova conta</span> (no iPhone, <span class="tela">Contas</span> → <span class="tela">+</span>).</li>
+        <li>Busque <b>Tickmill</b> e escolha o servidor que você anotou.</li>
+        <li>Toque em <span class="tela">Usar uma conta existente</span>, digite login e senha e entre.</li>
+      </ol>
+    </div>
+    <div class="alerta">Use o <b>MetaTrader 5</b>, não o app da Tickmill: ele ainda não tem ações.</div>
+    <details><summary>Aparece "conta inválida"</summary><p>Quase sempre é o servidor errado. Confira o nome letra por letra.</p></details>
+    <details><summary>Entrei, mas o saldo está zerado</summary><p>O dinheiro ainda está na Carteira. Volte uma tela e faça a transferência.</p></details>
+    <label class="conf"><input type="checkbox"> Vejo meu saldo em dólar</label>
+    <button class="seguir" disabled>Continuar</button>
+  </section>
+
+  <!-- COMPRA -->
+  <section data-feito="fiz a primeira operação" class="passo" data-rota="todas">
+    <h1>Faça a sua primeira operação</h1>
+    <p class="sub">Ações, índices ou moedas: o caminho é o mesmo. No exemplo, uma ação americana: <button class="copia" data-copia="NVDA">NVDA<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button> (NVIDIA), <button class="copia" data-copia="AAPL">AAPL<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button> (Apple).</p>
+    <video class="so-pc" src="passo-compra-computador.mp4" controls playsinline muted preload="metadata"></video>
+    <ol class="so-pc">
+      <li>Embaixo da lista da esquerda, clique em <span class="tela">click to add</span>, digite o código e dê <b>Enter</b>.</li>
+      <li>Clique duas vezes na ação.</li>
+      <li>Em <span class="tela">Volume</span>, coloque o número de ações: <b>1,00 = 1 ação</b>.</li>
+      <li>Clique em <span class="tela">Buy a mercado</span> (comprar). Nunca em Sell.</li>
+    </ol>
+    <ol class="so-cel">
+      <li>Em <span class="tela">Cotações</span>, toque em <span class="tela">+</span> e digite o código.</li>
+      <li>Toque na ação e em <span class="tela">Negociar</span>.</li>
+      <li>Em volume, coloque o número de ações: <b>1,00 = 1 ação</b>.</li>
+      <li>Toque no botão de compra (<b>Buy</b>). Nunca em Sell.</li>
+    </ol>
+    <p class="pergunta">Onde ver a sua compra</p>
+    <p style="margin:0">Na aba <span class="tela">Negociação</span>, cada compra vira uma linha:</p>
+    <div class="ficha">
+      <div><span>Volume</span><b>quantas ações você tem</b></div>
+      <div><span>Preço (o 1º)</span><b>quanto pagou em cada</b></div>
+      <div><span>Preço (o 2º)</span><b>quanto vale agora</b></div>
+      <div><span>Lucro</span><b>quanto ganha ou perde, em dólar</b></div>
+    </div>
+    <div class="alerta">A bolsa americana abre de segunda a sexta, das 11h30 às 18h de Brasília (de março a novembro, das 10h30 às 17h). Fora disso o botão fica cinza.</div>
+    <details class="so-pc"><summary>Quero ver todas as ações disponíveis</summary><p>Clique com o botão direito na lista da esquerda → Ativos → pasta Stocks.</p></details>
+    <details><summary>Ficar com a ação de um dia para o outro tem custo?</summary><p>Sim, uma pequena taxa por noite, chamada swap. Dá para zerar: é só pedir para o suporte.</p><a class="botao" data-link="swap" href="#" target="_blank" rel="noopener">Quero zerar o swap</a></details>
+    <label class="conf"><input type="checkbox"> Minha compra aparece em Negociação</label>
+    <button class="seguir" disabled>Concluir</button>
+  </section>
+
+  <!-- FIM -->
+  <section class="passo" data-rota="todas" data-sem-numero>
+    <h1>Pronto. <em>Sua conta está no ar.</em></h1>
+    <p class="sub">Para cada novo aporte: deposite e transfira para a conta MetaTrader 5.</p>
+    <details><summary>Como vender e sacar</summary><p>Na aba Negociação, feche a posição da ação. Depois, na Área do Cliente, transfira da conta MetaTrader 5 para a Carteira e peça a Retirada. O saque volta pelo mesmo meio do depósito.</p></details>
+    <button class="seguir" style="display:none"></button>
+  </section>
+</main>
+
+<footer>Operar envolve risco, inclusive de perda do valor aplicado. Esta página ensina o caminho na plataforma; não é recomendação de investimento.</footer>
+
+<script>
+  // ===== Ajustes =====
+  const CONFIG = {
+    cadastro:  "https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB76686854&utm_medium=Open+Account&utm_source=link&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F",
+    w8:        "https://my.tickmill.com/pt/profile/tax-form",
+    contas:    "https://my.tickmill.com/pt/dashboard/traders-room/trading-accounts",
+    carteiras: "https://my.tickmill.com/pt/dashboard/traders-room/wallets",
+    win:       "https://download.terminal.free/cdn/web/19497/mt5/tickmill5setup.exe",
+    mac:       "https://download.terminal.free/cdn/web/metaquotes.ltd/mt5/MetaTrader5.pkg.zip",
+    ios:       "https://apps.apple.com/app/metatrader-5/id413251709",
+    android:   "https://play.google.com/store/apps/details?id=net.metaquotes.metatrader5",
+    tipoConta: "Raw",
+    ajuda:     "https://wa.me/447723441164",
+    swap:      "https://wa.me/447723441164?text=" + encodeURIComponent("Olá, quero zerar o swap da minha conta MetaTrader 5.")
+  };
+  // ===================
+  document.querySelectorAll('[data-link]').forEach(a => a.href = CONFIG[a.dataset.link]);
+  document.getElementById('tipoConta').textContent = CONFIG.tipoConta;
+  document.querySelectorAll('.copia').forEach(b => b.addEventListener('click', () => {
+    const fim = () => { b.classList.add('copiado'); setTimeout(() => b.classList.remove('copiado'), 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copia).then(fim, fim);
+    else { const x = document.createElement('textarea'); x.value = b.dataset.copia; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); fim(); }
+  }));
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/i.test(ua)) document.querySelector('.so-android').style.display = 'none';
+  if (/Android/i.test(ua)) document.querySelector('.so-ios').style.display = 'none';
+
+  const guarda = {
+    ler(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    gravar(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  };
+  const passos = [...document.querySelectorAll('.passo')];
+  let caminho = guarda.ler('cdi-caminho');          // 'nova' | 'existente'
+  let aparelho = guarda.ler('cdi-aparelho');        // 'pc' | 'cel'
+  const rota = () => passos.filter(p => p.dataset.rota === 'todas' || p.dataset.rota === caminho);
+  let atual = (caminho && aparelho) ? rota()[parseInt(guarda.ler('cdi-passo') || '0', 10)] || passos[0] : passos[0];
+
+  // contador "Passo X de N" em cada tela numerada
+  passos.forEach(p => { if (!p.hasAttribute('data-sem-numero')) p.insertAdjacentHTML('afterbegin', '<p class="contador"></p>'); });
+
+  function confere(p){
+    const caixas = [...p.querySelectorAll('.conf')].filter(l => !(caminho !== 'existente' && l.classList.contains('so-existente')) &&
+                                                                 !(caminho === 'existente' && l.classList.contains('so-nova')));
+    const ok = p === passos[0] ? !!(caminho && aparelho) : caixas.every(l => l.querySelector('input').checked);
+    p.querySelector('.seguir').disabled = !ok;
+  }
+
+  // mensagem para o suporte: objetivo final, o que já fez e onde travou
+  function briefing(numerados, n){
+    const titulo = p => ([...p.querySelectorAll('h1')].find(h => getComputedStyle(h).display !== 'none') || p.querySelector('h1')).textContent.trim();
+    const linhas = [
+      'Olá, sou cliente da Ciências do Investimento (IB76686854) e preciso de ajuda.',
+      'Objetivo: ter uma conta MetaTrader 5 ligada à Ciências do Investimento para operar.',
+      caminho === 'existente' ? 'Situação: já tinha conta na Tickmill; estou abrindo a conta MetaTrader 5 com o código IB76686854.'
+        : caminho === 'nova' ? 'Situação: conta nova, aberta pelo link da Ciências do Investimento.' : null,
+      aparelho ? 'Vou operar pelo ' + (aparelho === 'cel' ? 'celular.' : 'computador.') : null
+    ];
+    if (n) {
+      const feitos = numerados.slice(0, n - 1).map(p => p.dataset.feito);
+      linhas.push(feitos.length ? 'Já fiz: ' + feitos.join('; ') + '.' : 'Ainda não concluí nenhum passo.');
+      linhas.push(`Travei no passo ${n} de ${numerados.length}: ${titulo(atual)}.`);
+    }
+    return linhas.filter(Boolean).join(String.fromCharCode(10));
+  }
+
+  function desenhar(){
+    document.body.classList.toggle('existente', caminho === 'existente');
+    document.body.classList.toggle('cel', aparelho === 'cel');
+    document.body.classList.toggle('inicio', atual === passos[0]);
+    document.querySelectorAll('.opcao[data-caminho]').forEach(b => b.classList.toggle('marcada', b.dataset.caminho === caminho));
+    document.querySelectorAll('.opcao[data-aparelho]').forEach(b => b.classList.toggle('marcada', b.dataset.aparelho === aparelho));
+    const v = document.getElementById('videoConta');
+    const src = caminho === 'existente' ? 'videos/passo5-conta-mt5-referidor.mp4' : 'videos/passo5-conta-mt5.mp4';
+    if (!v.src.endsWith(src)) v.src = src;
+
+    const r = rota(), numerados = r.filter(p => !p.hasAttribute('data-sem-numero'));
+    const n = numerados.indexOf(atual) + 1, total = numerados.length;
+    passos.forEach(p => {
+      p.classList.toggle('atual', p === atual);
+      const c = p.querySelector('.contador'); if (c) c.textContent = `Passo ${numerados.indexOf(p) + 1} de ${total}`;
+      confere(p);
+    });
+    const fim = atual === passos[passos.length - 1];
+    document.getElementById('cheio').style.width = fim ? '100%' : Math.max(0, (n - 1) / total * 100) + '%';
+    document.getElementById('linkAjuda').href = CONFIG.ajuda + '?text=' + encodeURIComponent(briefing(numerados, n));
+    guarda.gravar('cdi-passo', String(r.indexOf(atual)));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.opcao').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.caminho) { caminho = b.dataset.caminho; guarda.gravar('cdi-caminho', caminho); }
+    if (b.dataset.aparelho) { aparelho = b.dataset.aparelho; guarda.gravar('cdi-aparelho', aparelho); }
+    desenhar();
+  }));
+
+  passos.forEach((p, i) => {
+    p.querySelectorAll('.conf input').forEach(c => c.addEventListener('change', () => confere(p)));
+    p.querySelector('.seguir').addEventListener('click', () => {
+      const r = rota(); atual = r[r.indexOf(p) + 1] || p; desenhar();
+    });
+    if (i > 0) {
+      const v = document.createElement('button');
+      v.className = 'voltar'; v.textContent = '← Voltar';
+      v.addEventListener('click', () => { const r = rota(); atual = r[r.indexOf(p) - 1] || passos[0]; desenhar(); });
+      p.appendChild(v);
+    }
+  });
+  desenhar();
+</script>
+</body>
+</html>
