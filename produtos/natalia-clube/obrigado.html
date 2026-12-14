@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Você entrou · Clube Trader IA</title>
+<!-- página de obrigado v9 (14/12/2026) · T2087 · uma coisa só: WhatsApp da equipe · RASCUNHO -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hormozi.css">
+</head>
+<body>
+<div class="rascunho" id="rascunho">RASCUNHO PARA REVISÃO DA NATÁLIA</div>
+<main class="obrigado">
+  <div class="caixa">
+    <span class="selo-ok">✓ Você entrou</span>
+    <h1 id="tit">Seus 14 dias na sala ao vivo estão garantidos.</h1>
+    <p>Último passo: chame a equipe no WhatsApp para receber o link da próxima sala, <b id="sala"></b>, das 9h às 12h.</p>
+    <a class="botao" id="wa" target="_blank" rel="noopener">Receber o link no WhatsApp</a>
+    <p style="font-size:14px">A equipe também te manda o link por mensagem no WhatsApp que você cadastrou.</p>
+    <a class="sec" href="etapas.html">Ver as próximas etapas</a>
+  </div>
+</main>
+<script>
+{
+const CONFIG = { whatsapp_numero: "5511952798591", rascunho: true };
+const $ = s => document.querySelector(s);
+if (!CONFIG.rascunho) $("#rascunho").remove();
+let d = {}; try { d = JSON.parse(localStorage.getItem("clube-natalia-lead") || "{}"); } catch (e) {}
+const L = d.lead || {}, nome = (L.nome || "").split(" ")[0];
+if (nome) $("#tit").textContent = `${nome}, seus 14 dias na sala ao vivo estão garantidos.`;
+const prox = () => { const a = new Date(); for (let i = 0; i < 8; i++) { const x = new Date(a.getFullYear(), a.getMonth(), a.getDate() + i);
+  const w = x.getDay(); if ((w === 2 || w === 4) && (i > 0 || a.getHours() < 12)) return x; } };
+const s = prox(); $("#sala").textContent = `${["domingo","segunda","terça","quarta","quinta","sexta","sábado"][s.getDay()]}, ${String(s.getDate()).padStart(2,"0")}/${String(s.getMonth()+1).padStart(2,"0")}`;
+const txt = L.nome ? `Oi! Sou ${L.nome} e quero os 14 dias grátis na sala ao vivo da Natália. E-mail: ${L.email}.${d.resp ? " Respostas: " + d.resp : ""}` : "Oi! Quero os 14 dias grátis na sala ao vivo da Natália.";
+$("#wa").href = `https://wa.me/${CONFIG.whatsapp_numero}?text=${encodeURIComponent(txt)}`;
+}
+</script>
+</body>
+</html>

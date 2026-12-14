@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131628">
+<title>Clube Trader IA · suas próximas etapas</title>
+<!-- página de etapas v9 (14/12/2026) · T2087 · mesmo padrão visual da landing (acquisition.com) · RASCUNHO -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hormozi.css">
+</head>
+<body>
+<div class="rascunho" id="rascunho">RASCUNHO PARA REVISÃO DA NATÁLIA · o que está em amarelo ainda falta</div>
+<div class="barra-topo"><i></i>Sala ao vivo com a Natália <span>·</span> terça e quinta, 9h às 12h <span>·</span> 14 dias grátis</div>
+
+<header class="cab-etapas">
+  <div class="w">
+    <div class="marca"><b>IA</b>CLUBE TRADER IA</div>
+    <p class="eyebrow" style="margin-top:22px">Seus 14 dias</p>
+    <h1 id="ola">Suas próximas etapas</h1>
+    <p class="sub" id="prazo"></p>
+  </div>
+</header>
+
+<main class="w">
+  <div class="progresso"><span id="conta">0 de 5 feitas</span><div class="trilho"><i id="barra"></i></div></div>
+  <div class="lista-etapas">
+    <div class="passo" data-e="1"><span class="n">01</span><h3>Fale com a equipe no WhatsApp</h3><button class="feito" type="button" aria-label="Marcar etapa 1 como feita"></button>
+      <div class="corpo-p"><p>É por lá que chega o link da sala ao vivo.</p><a class="botao contorno" data-wa="sala" target="_blank" rel="noopener">Pedir o link da sala</a></div></div>
+    <div class="passo" data-e="2"><span class="n">02</span><h3>Entre na próxima sala ao vivo</h3><button class="feito" type="button" aria-label="Marcar etapa 2 como feita"></button>
+      <div class="corpo-p"><p><b class="js-sala"></b>, das 9h às 12h. Toda terça e quinta, durante os seus 14 dias.</p></div></div>
+    <div class="passo" data-e="3"><span class="n">03</span><h3>Abra sua conta na Tickmill</h3><button class="feito" type="button" aria-label="Marcar etapa 3 como feita"></button>
+      <div class="corpo-p"><p>Conta <b>Raw</b>, pelo link do Clube, que liga a sua conta a ela. Serve no MetaTrader 5, onde a plataforma da Natália roda, e no TradingView.</p>
+        <a class="botao" id="cadastro" target="_blank" rel="noopener">Abrir minha conta</a>
+        <details><summary>Como fazer ›</summary><ol>
+          <li>Preencha os dados como estão no documento e confirme o e-mail.</li>
+          <li>Envie RG, CNH ou passaporte e um comprovante de residência dos últimos 6 meses.</li>
+          <li>Contas de Trading → Criar → MetaTrader 5, em USD, tipo <b>Raw</b>. É a Raw que dá direito ao TradingView grátis (bônus da Tickmill, a partir de 3 lotes operados no mês).<img src="img/img_p4_1.jpg" alt="Contas de Trading" loading="lazy"></li>
+          <li>Em Código de Referência, Novo Referidor (IB): <span class="codigo"><span id="cod"></span><button type="button" id="copiar">Copiar</button></span><img src="img/img_p6_1.jpg" alt="Código de referência" loading="lazy"></li></ol></details></div></div>
+    <div class="passo" data-e="4"><span class="n">04</span><h3>Faça sua 1ª operação</h3><button class="feito" type="button" aria-label="Marcar etapa 4 como feita"></button>
+      <div class="corpo-p"><p>Deposite, transfira o saldo para a sua conta e faça a sua primeira operação, de preferência na sala, com a Natália.</p>
+        <details><summary>Como fazer ›</summary><ol>
+          <li>Carteiras → Depositar (Pix, cripto ou transferência).</li>
+          <li>Transferir: mova o saldo da carteira para a sua conta de trading. O saldo precisa estar lá.</li>
+          <li>Entre com o login que chegou por e-mail, na plataforma que preferir, e abra e feche uma operação.</li></ol></details></div></div>
+    <div class="passo" data-e="5"><span class="n">05</span><h3>Mande o print no WhatsApp</h3><button class="feito" type="button" aria-label="Marcar etapa 5 como feita"></button>
+      <div class="corpo-p"><p>Conta aberta pelo link do Clube e 1ª operação feita? Mande o print: a equipe confere e libera a sua condição para continuar no Clube.</p>
+        <div class="preco"><p class="eyebrow">1º mês do Clube</p><div class="de">de <s>R$ 197</s> por</div><div class="por">R$ 29,90</div>
+          <p>Para quem ainda não assina: conta aberta pelo link do Clube, depósito a partir de US$ 100 e 1 lote operado.</p>
+          <p class="aconf"><span class="falta">valor e regra a confirmar com a Natália</span></p></div>
+        <a class="botao contorno" data-wa="print" target="_blank" rel="noopener">Mandar o print no WhatsApp</a></div></div>
+  </div>
+  <p class="risco" style="padding-bottom:48px">Operar produtos alavancados envolve risco elevado de perda, podendo exceder o valor depositado. Resultados passados não garantem resultados futuros. O desconto é do Clube Trader IA.</p>
+</main>
+<a class="flutua" data-wa="duvida" target="_blank" rel="noopener">Falar com a equipe</a>
+
+<script>
+{
+const CONFIG = {
+  codigo_ib: "IB57712505",
+  link_cadastro: "https://my.tickmill.com?utm_campaign=ib_link&utm_content=IB57712505&utm_medium=Open+Account&utm_source=ativacao-clube&lp=https%3A%2F%2Fmy.tickmill.com%2Fpt%2Fsign-up%2F",
+  whatsapp_numero: "5511952798591",   // suporte do Clube (João, 14/12)
+  rascunho: true
+};
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const CHAVE = "clube-natalia-lead";
+const ler = () => { try { return JSON.parse(localStorage.getItem(CHAVE) || "{}"); } catch (e) { return {}; } };
+const gravar = o => { try { localStorage.setItem(CHAVE, JSON.stringify({ ...ler(), ...o })); } catch (e) {} };
+if (!CONFIG.rascunho) { $("#rascunho").remove(); $$(".aconf").forEach(e => e.parentNode.removeChild(e)); }
+
+const dados = ler(), nome = ((dados.lead || {}).nome || "").split(" ")[0];
+if (nome) $("#ola").textContent = `${nome}, suas próximas etapas`;
+const entrou = dados.entrou ? new Date(dados.entrou) : new Date();
+const ate = new Date(entrou.getFullYear(), entrou.getMonth(), entrou.getDate() + 14);
+const dm = d => String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
+$("#prazo").textContent = `Seus 14 dias grátis na sala ao vivo vão até ${dm(ate)}.`;
+
+const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const hoje = new Date(); let s = hoje;
+for (let i = 0; i < 8; i++) { const x = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + i);
+  if ((x.getDay() === 2 || x.getDay() === 4) && (i > 0 || hoje.getHours() < 12)) { s = x; break; } }
+$$(".js-sala").forEach(e => e.textContent = `${DIAS[s.getDay()][0].toUpperCase() + DIAS[s.getDay()].slice(1)}, ${dm(s)}`);
+
+$("#cadastro").href = CONFIG.link_cadastro;
+$("#cod").textContent = CONFIG.codigo_ib;
+$("#copiar").onclick = e => { navigator.clipboard.writeText(CONFIG.codigo_ib).catch(() => {});
+  e.target.textContent = "Copiado ✓"; setTimeout(() => e.target.textContent = "Copiar", 1500); };
+
+const quem = nome ? `Sou ${nome}. ` : "";
+const TXT = { sala: `Oi! ${quem}Quero o link da sala ao vivo da Natália (14 dias grátis).`,
+              print: `Oi! ${quem}Abri minha conta na Tickmill pelo Clube e fiz minha 1ª operação. Segue o print:`,
+              duvida: `Oi! ${quem}Tenho uma dúvida sobre as etapas.` };
+$$("[data-wa]").forEach(a => a.href = `https://wa.me/${CONFIG.whatsapp_numero}?text=${encodeURIComponent(TXT[a.dataset.wa])}`);
+
+let feitas = new Set(dados.feitas || []);
+function pintar() {
+  $$(".passo").forEach(el => { const ok = feitas.has(el.dataset.e); el.classList.toggle("ok", ok); el.querySelector(".feito").textContent = ok ? "✓" : ""; });
+  $("#barra").style.width = (feitas.size / 5 * 100) + "%";
+  $("#conta").textContent = `${feitas.size} de 5 feitas`;
+}
+$$(".passo .feito").forEach(b => b.onclick = () => { const e = b.closest(".passo").dataset.e;
+  feitas.has(e) ? feitas.delete(e) : feitas.add(e); gravar({ feitas: [...feitas] }); pintar(); });
+pintar();
+}
+</script>
+</body>
+</html>
