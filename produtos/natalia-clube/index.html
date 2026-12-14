@@ -150,7 +150,8 @@
 /* ===== DADOS DA NATÁLIA (T2087) · vazio aparece em amarelo ===== */
 const CONFIG = {
   whatsapp_numero: "5511952798591",   // suporte do Clube (João, 14/12)
-  video: "",             // vídeo da Natália (mp4)
+  video: "img/vsl-natalia.mp4", // VSL da Natália tratada (som, luz, legenda queimada; T2087, 14/12)
+  capa_video: "img/vsl-capa.jpg",
   foto: "img/tickmill14-foto.jpg", // capa do vídeo até ele chegar
   bio: "Trader, empresária e educadora do mercado financeiro, com 7 anos de mercado e mais de 25 mil alunos. Hoje trabalha com trading quantitativo, inteligência artificial e análise estatística de estratégias, sempre com gerenciamento de risco.", // da página dela
   captura: "",           // endereço que grava o lead no banco (endereço próprio, T2092); vazio = só WhatsApp
@@ -187,7 +188,14 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") fecharPrint(
 if (CONFIG.valores_confirmados) tirar(".aconf");
 else if (!CONFIG.rascunho) tirar(".recibo .v, .recibo .tot, .aconf");
 $("#bio").innerHTML = CONFIG.bio ? esc(CONFIG.bio) : falta("bio da Natália");
-if (CONFIG.video) { $("#midia").innerHTML = `<video src="${esc(CONFIG.video)}" controls playsinline preload="metadata" poster="${esc(CONFIG.foto)}"></video>`; }
+// VSL padrão: começa sozinho e sem som (navegador só deixa assim); clicar volta ao início com som e controles
+if (CONFIG.video) {
+  $("#midia").innerHTML = `<video src="${esc(CONFIG.video)}" muted autoplay loop playsinline preload="auto" poster="${esc(CONFIG.capa_video || CONFIG.foto)}"></video>
+    <button class="som" type="button"><span class="ico" aria-hidden="true"></span><b>Seu vídeo já começou</b><span>Clique para ouvir</span></button>`;
+  const v = $("#midia video"), bt = $("#midia .som");
+  bt.onclick = () => { v.loop = false; v.currentTime = 0; v.muted = false; v.controls = true; v.play(); bt.remove();
+    $("#midia").classList.add("com-som"); };
+}
 else if (CONFIG.foto) $("#midia").insertAdjacentHTML("afterbegin", `<img src="${esc(CONFIG.foto)}" alt="Natália Dalat">`);
 
 const wa = txt => CONFIG.whatsapp_numero ? `https://wa.me/${CONFIG.whatsapp_numero}?text=${encodeURIComponent(txt)}` : "";
