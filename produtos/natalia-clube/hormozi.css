@@ -297,5 +297,6 @@ ul.v li::before{content:"✓";position:absolute;left:0;color:var(--roxo);font-we
 .video:has(video) .play{display:none}
 .video video{object-fit:contain;background:#000}
 @media (prefers-reduced-motion:reduce){.video .som{animation:none}}
-.video:has(video){width:min(100%,720px)}
+.video:has(video),.video.clicavel{width:min(100%,720px)}
 @media (max-width:480px){.video .som{padding:8px 14px;gap:2px;border-radius:10px}.video .som b{font-size:13px}.video .som span:not(.ico){font-size:11.5px}.video .som .ico{width:22px;height:16px}}
+.video.clicavel{cursor:pointer}.video.clicavel:hover .play{transform:translate(-50%,-50%) scale(1.08)}.video .play{transition:transform .15s}
