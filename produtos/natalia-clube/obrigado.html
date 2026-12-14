@@ -33,7 +33,9 @@ if (nome) $("#tit").textContent = `${nome}, seus 14 dias na sala ao vivo estão 
 const prox = () => { const a = new Date(); for (let i = 0; i < 8; i++) { const x = new Date(a.getFullYear(), a.getMonth(), a.getDate() + i);
   const w = x.getDay(); if ((w === 2 || w === 4) && (i > 0 || a.getHours() < 12)) return x; } };
 const s = prox(); $("#sala").textContent = `${["domingo","segunda","terça","quarta","quinta","sexta","sábado"][s.getDay()]}, ${String(s.getDate()).padStart(2,"0")}/${String(s.getMonth()+1).padStart(2,"0")}`;
-const txt = L.nome ? `Oi! Sou ${L.nome} e quero os 14 dias grátis na sala ao vivo da Natália. E-mail: ${L.email}.${d.resp ? " Respostas: " + d.resp : ""}` : "Oi! Quero os 14 dias grátis na sala ao vivo da Natália.";
+// mensagem curta, na voz do aluno; os dados dele já estão na planilha da equipe (acha pelo número)
+const prim = String(L.nome || "").trim().split(/\s+/)[0];
+const txt = `Oi${prim ? ", aqui é " + prim : ""}! Acabei de me inscrever nos 14 dias grátis da sala ao vivo da Natália. Pode me mandar o link da próxima sala?`;
 $("#wa").href = `https://wa.me/${CONFIG.whatsapp_numero}?text=${encodeURIComponent(txt)}`;
 }
 </script>

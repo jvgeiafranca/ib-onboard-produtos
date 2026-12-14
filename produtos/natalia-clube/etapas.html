@@ -88,10 +88,11 @@ $("#cod").textContent = CONFIG.codigo_ib;
 $("#copiar").onclick = e => { navigator.clipboard.writeText(CONFIG.codigo_ib).catch(() => {});
   e.target.textContent = "Copiado ✓"; setTimeout(() => e.target.textContent = "Copiar", 1500); };
 
-const quem = nome ? `Sou ${nome}. ` : "";
-const TXT = { sala: `Oi! ${quem}Quero o link da sala ao vivo da Natália (14 dias grátis).`,
-              print: `Oi! ${quem}Abri minha conta na Tickmill pelo Clube e fiz minha 1ª operação. Segue o print:`,
-              duvida: `Oi! ${quem}Tenho uma dúvida sobre as etapas.` };
+const prim = String(nome || "").trim().split(/\s+/)[0];
+const oi = `Oi${prim ? ", aqui é " + prim : ""}!`;
+const TXT = { sala: `${oi} Estou nos 14 dias grátis e queria o link da próxima sala ao vivo da Natália.`,
+              print: `${oi} Abri minha conta na Tickmill pelo Clube e fiz minha 1ª operação. Segue o print.`,
+              duvida: `${oi} Fiquei com uma dúvida nas próximas etapas, pode me ajudar?` };
 $$("[data-wa]").forEach(a => a.href = `https://wa.me/${CONFIG.whatsapp_numero}?text=${encodeURIComponent(TXT[a.dataset.wa])}`);
 
 let feitas = new Set(dados.feitas || []);
