@@ -24,7 +24,7 @@
 </main>
 <script>
 {
-const CONFIG = { whatsapp_numero: "5511952798591", rascunho: true };
+const CONFIG = { whatsapp_numero: "5511952798591", rascunho: false };
 const $ = s => document.querySelector(s);
 if (!CONFIG.rascunho) $("#rascunho").remove();
 let d = {}; try { d = JSON.parse(localStorage.getItem("clube-natalia-lead") || "{}"); } catch (e) {}
