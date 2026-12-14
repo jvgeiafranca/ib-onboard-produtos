@@ -49,7 +49,7 @@
         <li>A Natália mostra, ao vivo, por que entrou e por que saiu.</li>
         <li>Dúvida respondida na hora, terça e quinta, das 9h às 12h.</li></ul></div>
     </div>
-    <div class="cta-c"><button class="botao" type="button" data-abrir="dor">Quero meus 14 dias grátis</button><p class="compromisso">Sem cartão e sem custo. Em troca, você se compromete a estar nas 4 salas ao vivo.</p></div>
+    <div class="cta-c"><button class="botao" type="button" data-abrir="dor">Quero meus 14 dias grátis</button><p class="compromisso">Sem cartão e sem custo. Em troca, você se compromete a estar nas aulas ao vivo.</p></div>
   </div>
 </section>
 
@@ -59,15 +59,15 @@
     <div class="cab-o2"><p class="eyebrow">O que você recebe</p><h2 class="t">Quatro peças. 14 dias. Você não paga nada.</h2>
       <p class="sub">É o mesmo acesso de quem assina o Clube. A diferença é que você testa antes de decidir.</p></div>
     <div class="recibo">
-      <div class="it"><span class="ck">✓</span><div><b>Dashboard do Clube Trader IA</b><p>IA que lê os padrões do mercado no gráfico do MetaTrader 5.</p></div><span class="v" data-valor="dashboard">R$ 197<small>por mês</small></span></div>
-      <div class="it"><span class="ck">✓</span><div><b>Sala ao vivo com a Natália</b><p>Terça e quinta, 9h às 12h, em conta real.</p></div><span class="v" data-valor="sala">R$ 197<small>por mês</small></span></div>
-      <div class="it"><span class="ck">✓</span><div><b>TradingView grátis</b><p>Bônus da Tickmill, conta Raw, a partir de 3 lotes no mês.</p></div><span class="v" data-valor="tradingview" data-ate="1">até R$ 1.249,95<small>por mês</small></span></div>
-      <div class="it"><span class="ck">✓</span><div><b>Acompanhamento da equipe</b><p>WhatsApp, de segunda a sexta.</p></div><span class="v" data-valor="equipe">R$ 97<small>por mês</small></span></div>
-      <div class="tot"><span class="de">Valor de tudo, por mês</span><s id="soma">R$ 1.740,95</s></div>
+      <div class="it"><span class="ck">✓</span><div><b>Mentoria em sala ao vivo com a Natália</b><p>Aulas ao vivo quase todos os dias durante os seus 14 dias, incluindo a sala de terça e quinta, das 9h às 12h, em conta real.</p></div><span class="v" data-valor="mentoria">R$ 3.000<small class="ref">valor da mentoria de 2 meses da Natália</small></span></div>
+      <div class="it"><span class="ck">✓</span><div><b>Dashboard do Clube Trader IA</b><p>IA que lê os padrões do mercado direto no gráfico.</p></div><span class="v" data-valor="dashboard">R$ 197<small>por mês</small></span></div>
+      <div class="it"><span class="ck">✓</span><div><b>TradingView grátis</b><p>Bônus da Tickmill: Essential a partir de 3 lotes no mês (R$&nbsp;76,95/mês), Plus a partir de 5 lotes (R$&nbsp;179,95/mês) e Premium a partir de 12 lotes (R$&nbsp;362,95/mês).</p></div><span class="v" data-valor="tradingview" data-ate="1">até R$ 362,95<small>por mês</small></span></div>
+      <div class="it"><span class="ck">✓</span><div><b>Acompanhamento da equipe</b><p>Dúvidas no WhatsApp, de segunda a sexta, do cadastro à primeira operação.</p></div><span class="v"><span class="incl">Incluído</span></span></div>
+      <div class="tot"><span class="de">Valor de tudo</span><s id="soma">R$ 3.559,95</s></div>
       <div class="hoje"><span>Seus 14 dias</span><span class="zero">R$ 0</span></div>
-      <p class="aconf"><span class="falta">valores de exemplo, a confirmar com a Natália</span></p>
+      <p class="aconf"><span class="falta">a confirmar com a Natália: formato e frequência das aulas nos 14 dias</span></p>
     </div>
-    <div class="cta-c"><button class="botao" type="button" data-abrir="oferta">Quero meus 14 dias grátis</button><p class="compromisso">Sem cartão. Em troca, você se compromete a estar nas 4 salas ao vivo.</p></div>
+    <div class="cta-c"><button class="botao" type="button" data-abrir="oferta">Quero meus 14 dias grátis</button><p class="compromisso">Sem cartão. Em troca, você se compromete a estar nas aulas ao vivo.</p></div>
   </div>
 </section>
 
@@ -156,8 +156,9 @@ const CONFIG = {
   captura: "",           // endereço que grava o lead no banco (endereço próprio, T2092); vazio = só WhatsApp
   planilha: "https://script.google.com/macros/s/AKfycbxW06GGLrX3QDhjtCjHXURu4mPaT5tBA68IP67K_KrS8q6jLFGofM3KsRjEyNrmvNwARQ/exec", // endereço do Apps Script da planilha de leads da equipe da Natália (planilha-leads.gs); vazio = não grava
   // valores mensais da oferta (recibo da 3ª seção), todos em real; a soma é feita sozinha
-  // TradingView: plano mais caro (Ultimate), cobrança mensal, preço oficial em real no site deles (14/12/2026)
-  valores: { dashboard: 197, sala: 197, tradingview: 1249.95, equipe: 97 },
+  // Mentoria: valor da mentoria de 2 meses da Natália (áudio dela, 14/12). TradingView: Premium, o maior plano da promoção da Tickmill (12 lotes),
+  // preço mensal em real em tradingview.com/pricing (14/12/2026). Equipe aparece como "Incluído", sem preço (João, 14/12)
+  valores: { dashboard: 197, mentoria: 3000, tradingview: 362.95 },
   valores_confirmados: false, // valores da oferta são exemplo até a Natália passar os reais
   rascunho: true
 };

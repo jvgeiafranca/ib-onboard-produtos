@@ -282,3 +282,8 @@ ul.v li::before{content:"✓";position:absolute;left:0;color:var(--roxo);font-we
 .modal .botao.off{background:#c9c0ea;box-shadow:none}
 .modal .confia{display:flex;justify-content:center;gap:16px;margin-top:12px;font-size:11.5px;color:#9a9cab}
 @media (max-width:480px){.modal{padding:0;align-items:flex-end}.modal form{border-radius:18px 18px 0 0;max-height:96vh;padding:20px 20px 22px}}
+
+/* pilha de valor v2 (T2087, 14/12/2026): mentoria com nota de referência e equipe "Incluído" */
+.recibo .v small.ref{display:block;white-space:normal;text-align:right;font-size:11px;font-weight:500;line-height:1.3;max-width:130px;margin:2px 0 0 auto}
+.recibo .v .incl{font-size:14px;font-weight:700;color:#16a34a}
+@media (max-width:480px){.recibo .v small.ref{max-width:84px;font-size:10px}}
