@@ -226,6 +226,7 @@ function terminar() {
   gravar({ resp });
   if (CONFIG.captura) { try { navigator.sendBeacon(CONFIG.captura, JSON.stringify({ ...L, quiz: resp })); } catch (e) {} }
   paraPlanilha({ ...L, quiz: resp });
+  if (window.lpMarca) lpMarca("quiz");
   location.href = "obrigado.html";
 }
 // planilha da equipe: manda o lead (e depois as respostas, na mesma linha); text/plain evita bloqueio do Google
@@ -307,9 +308,80 @@ $("#form").addEventListener("submit", e => {
   lead = novo; gravar({ lead: novo, entrou: novo.em, quiz: [] }); r = [];
   if (CONFIG.captura) { try { navigator.sendBeacon(CONFIG.captura, JSON.stringify(novo)); } catch (e) {} }
   paraPlanilha(novo);
+  if (window.lpMarca) lpMarca("cadastro");
   quiz();
 });
 }
 </script>
+<script>
+/* Rastreio da landing (T2092, padrão das landings de IB): visita, tempo, rolagem, cliques e passo atual.
+   Manda o ACUMULADO da visita ao banco; se falhar, guarda no aparelho e reenvia (nada se perde). */
+(function(){
+  var RASTREIO = { slug: "natalia-clube", url: "https://twwjxjomiazmkcxohlae.supabase.co", chave: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR3d2p4am9taWF6bWtjeG9obGFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg1NTQ1MTgsImV4cCI6MjEwNDEzMDUxOH0.PJ2ZFJKHLXF1VH2NB4dQsbbco7P8VaeUj88SJskVOdc" };
+  var K = 'lp_fila_' + RASTREIO.slug;
+  function ls(o, k, v){ try { return o === 'g' ? localStorage.getItem(k) : o === 's' ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch(e){ return null; } }
+  var interno = /[?&]interno=1/.test(location.search); if (interno) ls('s', 'lp_interno', '1');
+  interno = interno || ls('g', 'lp_interno') === '1';
+  var sessao = 's' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  var seg = 0, rol = 0, cliques = {}, ultimoEnviado = '';
+  function fila(){ try { return JSON.parse(ls('g', K) || '{}'); } catch(e){ return {}; } }
+  function estado(){
+    return { p_slug: RASTREIO.slug, p_sessao: sessao, p_segundos: seg, p_rolagem: rol, p_cliques: Object.keys(cliques),
+             p_interna: interno, p_origem: (document.referrer || '').slice(0, 80) || (location.search.match(/utm_source=([\w-]+)/) || [])[1] || null,
+             p_navegador: navigator.userAgent.slice(0, 200) };
+  }
+  function enviar(corpo, keep){
+    return fetch(RASTREIO.url + '/rest/v1/rpc/landing_evento', { method: 'POST', keepalive: !!keep,
+      headers: { 'Content-Type': 'application/json', apikey: RASTREIO.chave, Authorization: 'Bearer ' + RASTREIO.chave },
+      body: JSON.stringify(corpo) }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function reenviarFila(){
+    var f = fila(), ks = Object.keys(f); if (!ks.length) return;
+    ks.forEach(function(s){
+      enviar(f[s]).then(function(ok){ var g = fila(); delete g[s]; if (Object.keys(g).length) ls('s', K, JSON.stringify(g)); else ls('r', K); }, function(){});
+    });
+  }
+  function mandar(keep){
+    var e = estado(), assinatura = JSON.stringify([e.p_segundos, e.p_rolagem, e.p_cliques]);
+    if (assinatura === ultimoEnviado) return; ultimoEnviado = assinatura;
+    enviar(e, keep).catch(function(){
+      var f = fila(); f[sessao] = e;
+      var ks = Object.keys(f); while (ks.length > 10) delete f[ks.shift()];
+      ls('s', K, JSON.stringify(f)); ultimoEnviado = '';
+    });
+  }
+  function passoAtual(){ var ps = document.querySelectorAll('.passo'); for (var i = 0; i < ps.length; i++) if (ps[i].classList.contains('atual')) return i; return -1; }
+  function rolagem(){ var h = document.documentElement.scrollHeight - innerHeight; if (h > 0) rol = Math.max(rol, Math.min(100, Math.round(scrollY / h * 100))); }
+  addEventListener('scroll', rolagem, { passive: true });
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest && ev.target.closest('[data-link],[data-copia],#linkAjuda,.seguir,.feito');
+    if (!a) return;
+    if (a.dataset.link) cliques[a.dataset.link] = 1;
+    else if (a.id === 'linkAjuda') cliques.ajuda = 1;
+    else if (a.dataset.copia) cliques.copiar = 1;
+    mandar(false);
+  });
+  setInterval(function(){
+    if (document.visibilityState === 'visible') seg++;
+    var p = passoAtual(); if (p >= 0) cliques['passo:' + p] = 1;
+    if (seg % 15 === 0) mandar(false);
+  }, 1000);
+  document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') mandar(true); });
+  addEventListener('pagehide', function(){ mandar(true); });
+  addEventListener('online', reenviarFila);
+
+  // eventos próprios das páginas da Natália (T2087): botões, vídeo, WhatsApp, etapas, quiz e cadastro
+  window.lpMarca = function(n){ cliques[n] = 1; mandar(false); };
+  document.addEventListener('click', function(ev){
+    var t = ev.target.closest ? ev.target : null; if (!t) return;
+    var b = t.closest('[data-abrir]'); if (b) return window.lpMarca('abriu_form:' + b.dataset.abrir);
+    if (t.closest('#midia')) return window.lpMarca('video');
+    var w = t.closest('[data-wa]'); if (w) return window.lpMarca('whatsapp:' + w.dataset.wa);
+    var f = t.closest('.feito'); if (f) { var p = f.closest('.passo'); return window.lpMarca('feito:' + (p && p.dataset.e || '?')); }
+  }, true);
+  reenviarFila(); setTimeout(function(){ rolagem(); mandar(false); }, 1500);
+})();
+</script>
+
 </body>
 </html>
